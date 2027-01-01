@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ялинка з одного зернятка</title>
+<meta name="claude:search" content="A Ukrainian New Year scroll story in which a cannabis plant grows from a seed into a lit holiday tree. Scroll to grow it, look at close-ups of leaf and flower, then tap to hang baubles and write a greeting. Dark, cinematic, with snow and fairy lights.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Prata&display=swap">
+<style>
+:root{--night:#040b09;--pine:#0c2017;--frost:#eef2ea;--amber:#ffb454;--leaf:#8fbf6e;--ember:#e2632b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);color:var(--frost);font:400 16px/1.6 Onest,sans-serif}
+body{overflow-x:hidden}
+h1,h2,h3,.big{font-family:Prata,serif;font-weight:400;line-height:1}
+h2{font-size:max(34px,min(6.4vw,84px))}
+p{max-width:34ch}
+.fx{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
+#bokeh{z-index:0}#snow{z-index:30}
+main{position:relative;z-index:1}
+header{position:fixed;z-index:40;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px 26px;padding:max(14px,env(safe-area-inset-top)) max(16px,min(4vw,48px)) 26px;background:linear-gradient(#040b09d9,transparent);font-size:14px}
+header a{color:var(--frost);text-decoration:none}header>a{font:400 22px Prata,serif}header nav{display:flex}header nav a{margin-left:20px}header a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.pin{position:relative}
+.stick{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100vh;height:100svh;overflow:hidden}
+.stage{position:absolute;left:50%;bottom:0;height:min(100vh,192vw);height:min(100svh,192vw);aspect-ratio:9/16;transform:translateX(-50%);width:56.25vh;width:min(56.25vh,108vw)}
+.stage>*{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
+.cap{position:absolute;left:max(20px,min(5vw,72px));right:20px;bottom:28px;bottom:max(28px,env(safe-area-inset-bottom));text-shadow:0 2px 18px #000,0 0 40px #000}
+.cap h2{margin-bottom:10px;font-size:max(30px,min(4.6vw,62px))}
+/* hero */
+#hero{height:240vh}
+#hero h1{position:absolute;left:20px;right:20px;top:9vh;top:9svh;text-align:center;font-size:max(46px,min(9.5vw,142px))}
+#seed{position:absolute;left:50%;top:56%;width:min(92vw,70vh);width:min(92vw,70svh);transform:translate(-50%,-50%);filter:drop-shadow(0 40px 50px #000)}
+#hero .hint{position:absolute;left:20px;right:20px;bottom:36px;margin:auto;text-align:center}
+.ground{position:absolute;left:-10%;right:-10%;bottom:-18vh;bottom:-18svh;height:34vh;height:34svh;border-radius:50% 50% 0 0;background:radial-gradient(closest-side,#20150c,#0b0705 70%,transparent)}
+/* growth */
+#grow{height:640vh}
+.heads h2{position:absolute;left:0;right:0;top:12vh;top:12svh;text-align:center;font-size:max(58px,min(17vw,230px));color:var(--frost);white-space:nowrap;transition:opacity .45s,transform .45s}.heads h2:not(.on){opacity:0;transform:translateY(40px)}
+.halo{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(60% 45% at 50% 58%,#163a29cc,transparent 70%)}
+.bar{position:absolute;right:14px;top:30%;height:40%;width:2px;background:#ffffff22}.bar i{position:absolute;left:0;top:0;width:2px;background:var(--amber)}
+.step{position:absolute;left:24px;right:24px;bottom:34px;bottom:max(34px,env(safe-area-inset-bottom));margin:auto;text-align:center;font-size:18px;text-shadow:0 2px 14px #000,0 0 30px #000;transition:opacity .35s,transform .35s}
+.step:not(.on){opacity:0;transform:translateY(24px)}
+/* anatomy */
+#look{height:520vh}
+.plate{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;background:radial-gradient(90% 70% at 50% 40%,#123524,#030a07 75%)}
+.plate img.full{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.plate img.leaf{position:absolute;left:50%;top:46%;width:min(128vw,96vh);width:min(128vw,96svh);transform:translate(-50%,-50%)}
+.plate .shade{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(transparent 45%,#030a07ee)}
+.tag{position:absolute;width:148px;padding-top:9px;border-top:1px solid #eef2eab3;font-size:14px;line-height:1.35;text-shadow:0 1px 10px #000,0 0 24px #000}
+.tag::before{content:"";position:absolute;top:-4px;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.tag.r::before{left:auto;right:-3px}
+.tag b{display:block;font:400 21px Prata,serif}
+/* story */
+.paper{position:relative;background:var(--frost);color:#12261c;padding:14vh max(20px,min(6vw,100px))}
+.paper h2{max-width:14ch}
+.facts{display:grid;grid-gap:56px;margin-top:8vh;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.facts h3{font-size:30px;margin-bottom:10px}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:9vh calc(-1*max(20px,min(6vw,100px))) 0;padding:0 max(20px,min(6vw,100px)) 16px}
+.rail figure{margin-right:14px;flex:0 0 min(72vw,360px);min-width:0;scroll-snap-align:center}
+.rail div{height:0;padding-top:133.33%;border-radius:6px;background:#04110c no-repeat;overflow:hidden}
+.rail figcaption{margin-top:10px;font-size:14px}
+.nav{display:flex;margin-top:8px}
+.nav button{margin-right:10px}
+button{font:600 15px Onest,sans-serif;cursor:pointer;border-radius:99px;border:1px solid currentColor;background:none;color:inherit;padding:11px 20px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* lights */
+#light{height:420vh}
+#new{position:absolute;left:14px;right:14px;top:6vh;top:6svh;text-align:center;font-size:max(40px,min(8vw,112px));text-shadow:0 0 30px #000,0 0 60px #000}
+/* decorate */
+#deco{position:relative;min-height:100vh;padding:10vh 0 0;text-align:center}
+#deco h2,#deco>p{margin:0 auto 14px;padding:0 20px}
+#greet{font-size:max(28px,min(6vw,64px));color:var(--amber);padding:0 20px;margin:18px 0 4px;word-wrap:break-word}
+input{font:400 16px Onest,sans-serif;background:#ffffff10;border:1px solid #ffffff40;color:var(--frost);border-radius:99px;padding:12px 20px;width:min(320px,86vw);text-align:center}
+.tools button{margin:5px}
+.tools{display:flex;justify-content:center;flex-wrap:wrap;margin-top:14px;padding:0 16px}
+.tools .dot{margin:5px;width:44px;height:44px;padding:0;border:2px solid #ffffff30}.dot[aria-pressed=true]{border-color:var(--frost);transform:scale(1.12)}
+#tree2{position:relative;height:99vh;height:min(99.5vh,177.8vw);margin:0 auto;width:min(100vw,56vh);width:min(100vw,56svh);aspect-ratio:9/16;touch-action:pan-y;cursor:pointer}
+#tree2>*{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
+footer{padding:40px 20px 60px;text-align:center;font-size:13px;opacity:.65}footer p{margin:auto;max-width:52ch}
+#hero h1{font-size:min(max(46px,min(9.5vw,142px)),12vh);font-size:min(max(46px,min(9.5vw,142px)),12svh)}
+#seed{top:59%;width:min(92vw,62vh);width:min(92vw,62svh)}
+.heads h2{font-size:min(max(58px,min(17vw,230px)),21vh);font-size:min(max(58px,min(17vw,230px)),21svh)}
+#new{font-size:min(max(40px,min(8vw,112px)),9.5vh);font-size:min(max(40px,min(8vw,112px)),9.5svh)}
+#plant,#light .stage,#tree2 img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.nowebp .halo{display:none}.nowebp #grow .stick,.nowebp #light .stick,.nowebp #deco{background:var(--night);z-index:1}
+</style>
+</head>
+<body>
+<canvas id="bokeh" class="fx" aria-hidden="true"></canvas>
+<canvas id="snow" class="fx" aria-hidden="true"></canvas>
+<header><a href="#hero">Ялинка</a><nav><a href="#grow">Ріст</a><a href="#look">Ближче</a><a href="#deco">Прикрасити</a></nav></header>
+<main>
+
+<section class="pin" id="hero"><div class="stick">
+  <div class="ground"></div>
+  <h1>Ялинка з одного<br>зернятка</h1>
+  <img id="seed" data-src="seed2" alt="Насінина коноплі крупним планом">
+  <p class="hint">Гортайте вниз і посадіть її.</p>
+</div></section>
+
+<section class="pin" id="grow"><div class="stick">
+  <div class="halo"></div>
+  <div class="heads"><h2>Паросток</h2><h2>Листя</h2><h2>Гілки</h2><h2>Шишки</h2></div>
+  <div class="stage"><canvas id="plant" aria-label="Рослина росте, поки ви гортаєте"></canvas></div>
+  <div class="bar"><i></i></div>
+  <p class="step">Перші листки тягнуться до світла.</p>
+  <p class="step">Кожен новий листок має більше зубчастих «пальців».</p>
+  <p class="step">Ярус за ярусом кущ набирає форму ялинки.</p>
+  <p class="step">На кінчиках гілок збираються суцвіття.</p>
+</div></section>
+
+<section class="pin" id="look"><div class="stick">
+  <div class="plate">
+    <img class="leaf" data-src="leaf" alt="Пальчастий лист із зубчастими краями">
+    <div class="shade"></div>
+    <div class="cap"><h2>Листок-долоня</h2><p>Кілька листочків ростуть з однієї точки, зазвичай їх непарна кількість.</p></div>
+    <div class="tag" style="left:9vw;top:14svh" data-d="1.4"><b>Зубчики</b>по всьому краю</div>
+    <div class="tag r" style="right:6vw;top:62svh" data-d=".8"><b>Жилки</b>ведуть у кожен зуб</div>
+  </div>
+  <div class="plate">
+    <img class="full" data-src="flower" alt="Суцвіття крупним планом з рудими волосками">
+    <div class="shade"></div>
+    <div class="cap"><h2>Всередині шишки</h2><p>Сотні маленьких чашечок тримаються одна за одну.</p></div>
+    <div class="tag r" style="right:5vw;top:18svh" data-d="1.2"><b>Волоски</b>руді та кремові</div>
+  </div>
+  <div class="plate">
+    <img class="full" data-src="trich" alt="Смоляні залози на чашечках під великим збільшенням">
+    <div class="shade"></div>
+    <div class="cap"><h2>Живий іній</h2><p>Це трихоми: крихітні смоляні залози на тоненьких ніжках.</p></div>
+    <div class="tag" style="left:9vw;top:16svh" data-d="1"><b>Крапля</b>на кожній ніжці</div>
+  </div>
+</div></section>
+
+<section class="paper">
+  <h2>Рослина, старша за новорічну ялинку</h2>
+  <div class="facts">
+    <div><h3>Волокно</h3><p>З конопель здавна робили мотузки, вітрила, полотно й папір.</p></div>
+    <div><h3>Канва</h3><p>Саме слово «канва» походить від латинської назви коноплі, cannabis.</p></div>
+    <div><h3>Два характери</h3><p>Зазвичай чоловічі та жіночі квітки ростуть на різних рослинах.</p></div>
+  </div>
+  <div class="rail" id="rail">
+    <figure><div data-bg="lit" style="background-size:260%;background-position:50% 9%"></div><figcaption>Зірка на верхівці</figcaption></figure>
+    <figure><div data-bg="flower" style="background-size:cover;background-position:center"></div><figcaption>Суцвіття</figcaption></figure>
+    <figure><div data-bg="lit" style="background-size:300%;background-position:38% 56%"></div><figcaption>Вогні серед листя</figcaption></figure>
+    <figure><div data-bg="leaf" style="background-size:135%;background-position:center"></div><figcaption>Листок</figcaption></figure>
+    <figure><div data-bg="trich" style="background-size:cover;background-position:center"></div><figcaption>Трихоми</figcaption></figure>
+  </div>
+  <div class="nav"><button data-rail="-1" aria-label="Попереднє фото">←</button><button data-rail="1" aria-label="Наступне фото">→</button></div>
+</section>
+
+<section class="pin" id="light"><div class="stick">
+  <div class="stage">
+    <img id="dark" data-src="grown" alt="Доросла рослина у формі ялинки">
+    <img id="lit" data-src="lit" alt="Та сама рослина з гірляндами та зіркою">
+    <canvas id="glow" aria-hidden="true"></canvas>
+  </div>
+  <h2 id="new">З Новим<br>2027 роком</h2>
+  <div class="cap"><p id="lhint">Гортайте, щоб запалити гірлянду.</p></div>
+</div></section>
+
+<section id="deco">
+  <h2>Прикрасьте самі</h2>
+  <p>Торкніться ялинки, щоб повісити кульку.</p>
+  <div class="tools" id="colors"></div>
+  <div id="greet"></div>
+  <div id="tree2"><img data-src="lit" alt="Ваша ялинка"><canvas id="balls"></canvas></div>
+  <label for="name" style="display:block;margin-bottom:8px">Кому присвятити ялинку?</label>
+  <input id="name" maxlength="24" placeholder="Ім'я" autocomplete="off">
+  <div class="tools"><button id="undo">Зняти останню</button><button id="clear">Зняти всі</button></div>
+</section>
+</main>
+<footer><p>Художній новорічний проєкт, не реклама і не пропозиція. Рослину змодельовано кодом і відрендерено в Blender.</p></footer>
+
+<script>
+const M={"frames":[{"soil":[0.5,0.56439],"unit":[0.5,-0.13295]},{"soil":[0.5,0.56526],"unit":[0.5,-0.13006]},{"soil":[0.5,0.56638],"unit":[0.5,-0.12637]},{"soil":[0.5,0.56772],"unit":[0.5,-0.12193]},{"soil":[0.5,0.56928],"unit":[0.5,-0.11677]},{"soil":[0.5,0.57106],"unit":[0.5,-0.11093]},{"soil":[0.5,0.57304],"unit":[0.5,-0.10444]},{"soil":[0.5,0.5752],"unit":[0.5,-0.09734]},{"soil":[0.5,0.57755],"unit":[0.5,-0.08969]},{"soil":[0.5,0.58007],"unit":[0.5,-0.08152]},{"soil":[0.5,0.58275],"unit":[0.5,-0.07287]},{"soil":[0.5,0.58557],"unit":[0.5,-0.06379]},{"soil":[0.5,0.58853],"unit":[0.5,-0.05431]},{"soil":[0.5,0.59161],"unit":[0.5,-0.04449]},{"soil":[0.5,0.5948],"unit":[0.5,-0.03435]},{"soil":[0.5,0.5981],"unit":[0.5,-0.02395]},{"soil":[0.5,0.60148],"unit":[0.5,-0.01331]},{"soil":[0.5,0.60495],"unit":[0.5,-0.00247]},{"soil":[0.5,0.60848],"unit":[0.5,0.00854]},{"soil":[0.5,0.61208],"unit":[0.5,0.01968]},{"soil":[0.5,0.61573],"unit":[0.5,0.03091]},{"soil":[0.5,0.61942],"unit":[0.5,0.04223]},{"soil":[0.5,0.62314],"unit":[0.5,0.05359]},{"soil":[0.5,0.62689],"unit":[0.5,0.06497]},{"soil":[0.5,0.63065],"unit":[0.5,0.07636]},{"soil":[0.5,0.63443],"unit":[0.5,0.08772]},{"soil":[0.5,0.63821],"unit":[0.5,0.09904]},{"soil":[0.5,0.64199],"unit":[0.5,0.11031]},{"soil":[0.5,0.64576],"unit":[0.5,0.1215]},{"soil":[0.5,0.64952],"unit":[0.5,0.1326]},{"soil":[0.5,0.65325],"unit":[0.5,0.1436]},{"soil":[0.5,0.65697],"unit":[0.5,0.15449]},{"soil":[0.5,0.66065],"unit":[0.5,0.16525]},{"soil":[0.5,0.66431],"unit":[0.5,0.17589]},{"soil":[0.5,0.66793],"unit":[0.5,0.18637]},{"soil":[0.5,0.67151],"unit":[0.5,0.19672]},{"soil":[0.5,0.67505],"unit":[0.5,0.2069]},{"soil":[0.5,0.67855],"unit":[0.5,0.21693]},{"soil":[0.5,0.682],"unit":[0.5,0.22679]},{"soil":[0.5,0.6854],"unit":[0.5,0.23649]},{"soil":[0.5,0.68875],"unit":[0.5,0.24601]},{"soil":[0.5,0.69205],"unit":[0.5,0.25537]},{"soil":[0.5,0.6953],"unit":[0.5,0.26454]},{"soil":[0.5,0.69849],"unit":[0.5,0.27354]},{"soil":[0.5,0.70163],"unit":[0.5,0.28237]},{"soil":[0.5,0.70472],"unit":[0.5,0.29101]},{"soil":[0.5,0.70774],"unit":[0.5,0.29948]},{"soil":[0.5,0.71072],"unit":[0.5,0.30777]},{"soil":[0.5,0.71363],"unit":[0.5,0.31589]},{"soil":[0.5,0.71649],"unit":[0.5,0.32383]},{"soil":[0.5,0.71929],"unit":[0.5,0.33159]},{"soil":[0.5,0.72203],"unit":[0.5,0.33918]},{"soil":[0.5,0.72471],"unit":[0.5,0.3466]},{"soil":[0.5,0.72734],"unit":[0.5,0.35385]},{"soil":[0.5,0.72992],"unit":[0.5,0.36094]},{"soil":[0.5,0.73243],"unit":[0.5,0.36785]},{"soil":[0.5,0.73489],"unit":[0.5,0.3746]},{"soil":[0.5,0.73729],"unit":[0.5,0.38119]},{"soil":[0.5,0.73964],"unit":[0.5,0.38763]},{"soil":[0.5,0.74194],"unit":[0.5,0.3939]},{"soil":[0.5,0.74418],"unit":[0.5,0.40002]},{"soil":[0.5,0.74637],"unit":[0.5,0.40598]},{"soil":[0.5,0.7485],"unit":[0.5,0.41179]},{"soil":[0.5,0.75058],"unit":[0.5,0.41746]},{"soil":[0.5,0.75261],"unit":[0.5,0.42298]},{"soil":[0.5,0.75459],"unit":[0.5,0.42836]},{"soil":[0.5,0.75652],"unit":[0.5,0.43359]},{"soil":[0.5,0.7584],"unit":[0.5,0.43868]},{"soil":[0.5,0.76023],"unit":[0.5,0.44364]},{"soil":[0.5,0.76201],"unit":[0.5,0.44847]},{"soil":[0.5,0.76375],"unit":[0.5,0.45316]},{"soil":[0.5,0.76544],"unit":[0.5,0.45772]},{"soil":[0.5,0.76708],"unit":[0.5,0.46215]},{"soil":[0.5,0.76868],"unit":[0.5,0.46645]},{"soil":[0.5,0.77023],"unit":[0.5,0.47064]},{"soil":[0.5,0.77173],"unit":[0.5,0.4747]},{"soil":[0.5,0.7732],"unit":[0.5,0.47863]},{"soil":[0.5,0.77461],"unit":[0.5,0.48245]},{"soil":[0.5,0.77599],"unit":[0.5,0.48616]},{"soil":[0.5,0.77732],"unit":[0.5,0.48974]},{"soil":[0.5,0.77862],"unit":[0.5,0.49322]},{"soil":[0.5,0.77987],"unit":[0.5,0.49658]},{"soil":[0.5,0.78108],"unit":[0.5,0.49983]},{"soil":[0.5,0.78225],"unit":[0.5,0.50297]},{"soil":[0.5,0.78338],"unit":[0.5,0.50601]},{"soil":[0.5,0.78447],"unit":[0.5,0.50893]},{"soil":[0.5,0.78552],"unit":[0.5,0.51176]},{"soil":[0.5,0.78654],"unit":[0.5,0.51447]},{"soil":[0.5,0.78751],"unit":[0.5,0.51709]},{"soil":[0.5,0.78845],"unit":[0.5,0.5196]},{"soil":[0.5,0.78935],"unit":[0.5,0.52201]},{"soil":[0.5,0.79022],"unit":[0.5,0.52432]},{"soil":[0.5,0.79104],"unit":[0.5,0.52654]},{"soil":[0.5,0.79183],"unit":[0.5,0.52865]},{"soil":[0.5,0.79259],"unit":[0.5,0.53066]},{"soil":[0.5,0.7933],"unit":[0.5,0.53258]},{"soil":[0.5,0.79398],"unit":[0.5,0.5344]},{"soil":[0.5,0.79463],"unit":[0.5,0.53612]},{"soil":[0.5,0.79523],"unit":[0.5,0.53775]},{"soil":[0.5,0.79581],"unit":[0.5,0.53928]},{"soil":[0.5,0.79634],"unit":[0.5,0.54071]},{"soil":[0.5,0.79684],"unit":[0.5,0.54205]},{"soil":[0.5,0.79731],"unit":[0.5,0.54329]},{"soil":[0.5,0.79774],"unit":[0.5,0.54443]},{"soil":[0.5,0.79813],"unit":[0.5,0.54548]},{"soil":[0.5,0.79848],"unit":[0.5,0.54643]},{"soil":[0.5,0.7988],"unit":[0.5,0.54728]},{"soil":[0.5,0.79908],"unit":[0.5,0.54804]},{"soil":[0.5,0.79933],"unit":[0.5,0.54869]},{"soil":[0.5,0.79954],"unit":[0.5,0.54924]},{"soil":[0.5,0.79971],"unit":[0.5,0.5497]},{"soil":[0.5,0.79984],"unit":[0.5,0.55004]},{"soil":[0.5,0.79993],"unit":[0.5,0.55029]},{"soil":[0.5,0.79998],"unit":[0.5,0.55043]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]},{"soil":[0.5,0.8],"unit":[0.5,0.55047]}],"bulbs":[[0.8871,0.66435,0,0.006,0],[0.83527,0.6519,1,0.012,0],[0.76461,0.6447,2,0.019,0],[0.68068,0.64103,0,0.026,0],[0.58865,0.63802,1,0.032,0],[0.49328,0.634,2,0.039,0],[0.3991,0.62966,0,0.046,0],[0.31063,0.62754,1,0.052,0],[0.2326,0.62992,2,0.059,0],[0.16991,0.63699,0,0.066,0],[0.12757,0.64629,1,0.072,0],[0.1103,0.65426,2,0.079,1],[0.12193,0.65868,0,0.086,1],[0.16438,0.66021,1,0.092,1],[0.23661,0.66152,2,0.099,1],[0.33361,0.66456,0,0.106,1],[0.44646,0.66828,1,0.112,1],[0.56344,0.66901,2,0.119,1],[0.67225,0.6635,0,0.126,1],[0.76223,0.65186,1,0.132,1],[0.82607,0.63765,2,0.139,1],[0.86036,0.62527,0,0.146,1],[0.8653,0.61679,1,0.152,1],[0.84369,0.61102,2,0.159,0],[0.79982,0.60513,0,0.166,0],[0.73858,0.59726,1,0.172,0],[0.66484,0.5881,2,0.179,0],[0.5833,0.58034,0,0.186,0],[0.49844,0.57659,1,0.192,0],[0.41459,0.57743,2,0.199,0],[0.33604,0.58091,0,0.206,0],[0.2671,0.58398,1,0.212,0],[0.2121,0.58471,2,0.219,0],[0.17536,0.58372,0,0.226,0],[0.16084,0.58363,1,0.232,1],[0.17153,0.58681,2,0.239,1],[0.20864,0.593,0,0.246,1],[0.27077,0.599,1,0.253,1],[0.35346,0.60084,2,0.259,1],[0.44931,0.59689,0,0.266,1],[0.54883,0.58917,1,0.273,1],[0.64198,0.58163,2,0.279,1],[0.7199,0.5768,0,0.286,1],[0.77628,0.5739,1,0.293,1],[0.80795,0.56993,2,0.299,1],[0.81465,0.56258,0,0.306,1],[0.79829,0.55233,1,0.313,0],[0.76217,0.54213,2,0.319,0],[0.71027,0.53517,0,0.326,0],[0.64687,0.53253,1,0.333,0],[0.57623,0.53254,2,0.339,0],[0.50248,0.53221,0,0.346,0],[0.4296,0.52956,1,0.353,0],[0.36147,0.52506,2,0.359,0],[0.30199,0.52127,0,0.366,0],[0.25501,0.52079,1,0.373,0],[0.22417,0.52405,2,0.379,0],[0.21255,0.52874,0,0.386,1],[0.22225,0.53133,1,0.393,1],[0.25384,0.52979,2,0.399,1],[0.30588,0.52518,0,0.406,1],[0.37456,0.5208,1,0.413,1],[0.45382,0.51929,2,0.419,1],[0.53608,0.52026,0,0.426,1],[0.61339,0.52052,1,0.433,1],[0.67872,0.51689,2,0.439,1],[0.72692,0.50898,0,0.446,1],[0.75511,0.49957,1,0.453,1],[0.76263,0.49236,2,0.459,1],[0.75068,0.4891,0,0.466,1],[0.72177,0.48847,1,0.473,0],[0.67917,0.48741,2,0.479,0],[0.62647,0.48361,0,0.486,0],[0.56731,0.47734,1,0.493,0],[0.50532,0.47113,2,0.499,0],[0.44407,0.46778,0,0.506,0],[0.38707,0.46815,1,0.513,0],[0.3377,0.47041,2,0.519,0],[0.29917,0.4714,0,0.526,0],[0.27431,0.46902,1,0.533,0],[0.26545,0.46392,2,0.539,1],[0.27402,0.45904,0,0.546,1],[0.30013,0.45721,1,0.553,1],[0.34228,0.45869,2,0.56,1],[0.39719,0.46076,0,0.566,1],[0.46007,0.45986,1,0.573,1],[0.52516,0.45462,2,0.58,1],[0.58651,0.44703,0,0.586,1],[0.63876,0.44083,1,0.593,1],[0.67785,0.4384,2,0.6,1],[0.70137,0.43889,0,0.606,1],[0.70864,0.43913,1,0.613,1],[0.70039,0.4363,2,0.62,1],[0.6784,0.43023,0,0.626,0],[0.64511,0.42341,1,0.633,0],[0.60338,0.41895,2,0.64,0],[0.55624,0.41812,0,0.646,0],[0.50681,0.4194,1,0.653,0],[0.45811,0.41971,2,0.66,0],[0.41307,0.41678,0,0.666,0],[0.37445,0.41091,1,0.673,0],[0.34477,0.40481,2,0.68,0],[0.32619,0.40139,0,0.686,1],[0.32026,0.40146,1,0.693,1],[0.3277,0.40289,2,0.7,1],[0.34821,0.40232,0,0.706,1],[0.38033,0.39786,1,0.713,1],[0.42147,0.39076,2,0.72,1],[0.46808,0.38451,0,0.726,1],[0.51602,0.38193,1,0.733,1],[0.56108,0.38287,2,0.74,1],[0.59953,0.38431,0,0.746,1],[0.62853,0.38297,1,0.753,1],[0.64635,0.37797,2,0.76,1],[0.65235,0.3715,0,0.766,1],[0.64693,0.36692,1,0.773,1],[0.63128,0.36604,2,0.78,0],[0.60719,0.36767,0,0.786,0],[0.57685,0.36866,1,0.793,0],[0.54257,0.36639,2,0.8,0],[0.50676,0.36079,0,0.806,0],[0.47176,0.35435,1,0.813,0],[0.43982,0.35012,2,0.82,0],[0.41297,0.3493,0,0.826,0],[0.39296,0.35021,1,0.833,0],[0.38109,0.34962,2,0.84,1],[0.37814,0.34538,0,0.846,1],[0.38427,0.33817,1,0.853,1],[0.39893,0.33114,2,0.86,1],[0.42084,0.32736,0,0.867,1],[0.44805,0.32736,1,0.873,1],[0.47815,0.32863,2,0.88,1],[0.50852,0.32775,0,0.887,1],[0.53663,0.32321,1,0.893,1],[0.56032,0.31669,2,0.9,1],[0.57795,0.31162,0,0.907,1],[0.58853,0.31034,1,0.913,1],[0.5918,0.31219,2,0.92,1],[0.58809,0.31406,0,0.927,1],[0.57825,0.31289,1,0.933,1],[0.56351,0.30808,2,0.94,1],[0.53193,0.30308,0,0.947,1],[0.51778,0.29854,1,0.953,1],[0.50339,0.29753,2,0.96,1],[0.48985,0.29874,0,0.967,1],[0.47813,0.29896,1,0.973,1],[0.469,0.29567,2,0.98,1],[0.46302,0.2891,0,0.987,1],[0.46048,0.28209,1,0.993,1],[0.46158,0.27786,2,1.0,1]],"star":[0.5,0.15173],"final":{"soil":[0.5,0.8],"unit":[0.5,0.55047]}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=x=>{x=clamp(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t,span=(p,a,b)=>sm((p-a)/(b-a));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(devicePixelRatio||1,1.6);
+let EXT='webp';
+const ALPHA={leaf:1,seed2:1};
+function assets(){
+  const file=n=>`img/${n}.${EXT==='webp'?'webp':ALPHA[n]?'png':'jpg'}`;
+  $$('[data-src]').forEach(e=>e.src=file(e.dataset.src));
+  $$('[data-bg]').forEach(e=>e.style.backgroundImage=`url(${file(e.dataset.bg)})`);
+}
+function fit(c,cap){const R=cap?Math.min(devicePixelRatio||1,cap):DPR,w=Math.round(c.clientWidth*R),h=Math.round(c.clientHeight*R);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c.getContext('2d')}
+const prog=el=>clamp(-el.getBoundingClientRect().top/Math.max(1,el.offsetHeight-innerHeight));
+const seen=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+
+/* soft light sprites */
+function sprite(rgb,core){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
+  r.addColorStop(0,core);r.addColorStop(.18,`rgba(${rgb},.85)`);r.addColorStop(.45,`rgba(${rgb},.22)`);r.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=r;g.fillRect(0,0,64,64);return c}
+const GLOW=[sprite('255,150,50','#fff6e0'),sprite('255,60,40','#ffd9cf'),sprite('255,205,130','#fffaf0')];
+const COOL=sprite('110,160,255','#e8f1ff'),FLAKE=sprite('230,240,255','#fff');
+
+let mx=0,my=0,tx=0,ty=0,dt=1/60,last=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const lamps=Array.from({length:20},()=>({x:Math.random(),y:Math.random(),z:rnd(.3,1),s:rnd(14,70),c:Math.random()*4|0,f:rnd(0,6)}));
+const flakes=Array.from({length:120},(_,i)=>({x:Math.random(),y:Math.random(),z:i<90?rnd(.2,.55):rnd(.6,.95),f:rnd(0,6)}));
+function sky(now){
+  const b=$('#bokeh'),s=$('#snow');let g=fit(b);const W=b.width,H=b.height,y=scrollY/innerHeight;
+  g.clearRect(0,0,W,H);
+  for(const l of lamps){const yy=(((l.y-y*.06*l.z)%1)+1)%1;const d=l.s*DPR;g.globalAlpha=.11+.07*Math.sin(now/900+l.f);
+    g.drawImage(l.c==3?COOL:GLOW[l.c],(l.x-mx*.04*l.z)*W-d/2,yy*H-d/2,d,d)}
+  g=fit(s);g.clearRect(0,0,s.width,s.height);
+  for(const k of flakes){const yy=(((k.y+(calm?0:now*.000018*(.5+k.z))-y*.12*k.z)%1)+1)%1,xx=(((k.x+Math.sin(now/1700+k.f)*.012-mx*.03*k.z)%1)+1)%1;
+    const d=(k.z>1.5?11:5)*k.z*DPR;g.globalAlpha=k.z>1.5?.22:.35+k.z*.3;g.drawImage(FLAKE,xx*s.width-d/2,yy*s.height-d/2,d,d)}
+}
+
+/* hero */
+const hero=$('#hero'),seed=$('#seed'),h1=$('#hero h1');
+function heroDraw(p,now){
+  const fall=span(p,.35,1),bob=calm?0:Math.sin(now/900)*8*(1-fall);
+  seed.style.transform=`translate(-50%,-50%) translate3d(${mx*-26}px,${bob+fall*innerHeight*.43+my*-18}px,0) rotate(${p*190-8}deg) scale(${lerp(1,.16,fall)})`;
+  seed.style.opacity=1-span(p,.9,1);
+  h1.style.transform=`translate3d(${mx*12}px,${-p*innerHeight*.45}px,0)`;h1.style.opacity=1-span(p,.25,.6);
+  $('#hero .hint').style.opacity=1-span(p,.02,.15);$('#hero .ground').style.transform=`translateY(${-span(p,.2,.9)*12}svh)`;
+}
+
+/* growth */
+const N=M.frames.length;
+const frames=Array.from({length:N},()=>new Image()),ready=new Uint8Array(N);
+const order=[],queued=new Set();
+for(const step of [16,8,4,2,1])for(let i=0;i<N;i+=step)if(!queued.has(i)){queued.add(i);order.push(i)}
+if(!queued.has(N-1))order.push(N-1);
+let next=0;
+function loadNext(){if(next>=order.length)return;const i=order[next++],im=frames[i];
+  im.onload=()=>{ready[i]=1;loadNext()};im.onerror=loadNext;im.src=EXT==='webp'?`img/f${String(i).padStart(3,'0')}.webp`:`img/j${String(i-i%2).padStart(3,'0')}.jpg`}
+
+const nearest=i=>{for(let d=0;d<N;d++){if(ready[i-d])return i-d;if(ready[i+d])return i+d}return -1};
+let decodedAt=-99;
+function decodeAhead(i){if(Math.abs(i-decodedAt)<3)return;decodedAt=i;
+  for(let j=Math.max(0,i-4);j<Math.min(N,i+9);j++)if(ready[j]&&frames[j].decode)frames[j].decode().catch(()=>{})}
+const growEl=$('#grow'),plant=$('#plant'),steps=$$('.step'),heads=$$('.heads h2');
+let gp=0;
+function growDraw(p){
+  gp+=(p-gp)*(calm?1:1-Math.exp(-dt*9));
+  const f=clamp((gp-.02)/.9)*(N-1),i=Math.min(N-2,f|0),a=f-i,g=fit(plant,2.4),W=plant.width,H=plant.height;
+  decodeAhead(i);
+  const A=M.frames[i],B=M.frames[i+1],tx_=lerp(A.soil[0],B.soil[0],a),ty_=lerp(A.soil[1],B.soil[1],a),L=lerp(A.soil[1]-A.unit[1],B.soil[1]-B.unit[1],a);
+  g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';
+  const both=ready[i]&&ready[i+1]&&EXT==='webp';
+  (both?[[i,1-a],[i+1,a]]:[[nearest(Math.round(f)),1]]).forEach(([j,al],n)=>{if(j<0)return;const F=M.frames[j],k=L/(F.soil[1]-F.unit[1]);
+    g.globalCompositeOperation=n?'lighter':'source-over';g.globalAlpha=al;g.drawImage(frames[j],(tx_-k*F.soil[0])*W,(ty_-k*F.soil[1])*H,k*W,k*H)});
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  const s=gp<.27?0:gp<.48?1:gp<.72?2:3;[steps,heads].forEach(l=>l.forEach((e,n)=>e.classList.toggle('on',n===s)));
+  $('.bar i').style.height=gp*100+'%';
+  $('.heads').style.transform=`translate3d(${mx*14}px,${-gp*3}svh,0)`;
+}
+
+/* anatomy */
+const look=$('#look'),plates=$$('.plate');
+function lookDraw(p){
+  plates.forEach((el,n)=>{
+    const enter=n?span(p,n/3-.09,n/3+.05):1,local=clamp((p-n/3+.09)/.45);
+    el.style.clipPath=el.style.webkitClipPath=n?`circle(${enter*135}% at 50% 52%)`:'none';el.style.visibility=enter>0?'visible':'hidden';
+    const leaf=el.querySelector('.leaf'),full=el.querySelector('.full');
+    if(leaf)leaf.style.transform=`translate(-50%,-50%) translate3d(${mx*-20}px,0,0) rotate(${lerp(-22,16,local)}deg) scale(${lerp(.84,1.12,local)})`;
+    if(full)full.style.transform=`translate3d(${mx*-18}px,${my*-14}px,0) scale(${lerp(1.01,1.13,local)})`;
+    el.querySelector('.cap').style.transform=`translateY(${lerp(50,-20,local)}px)`;
+    el.querySelectorAll('.tag').forEach(t=>{t.style.transform=`translate3d(${mx*30*t.dataset.d}px,${(0.5-local)*90*t.dataset.d}px,0)`});
+  });
+}
+
+/* lights */
+const light=$('#light'),lit=$('#lit'),glow=$('#glow');
+function bulbs(g,W,H,upto,now){
+  g.globalCompositeOperation='lighter';
+  for(const [x,y,c,t,front] of M.bulbs){if(t>upto)continue;const pop=clamp((upto-t)/.05),tw=.78+.22*Math.sin(now/260+t*90);
+    const d=W*(front?.062:.04)*(1+(1-pop)*1.6);g.globalAlpha=pop*tw*(front?.95:.45);g.drawImage(GLOW[c],x*W-d/2,y*H-d/2,d,d)}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+}
+function starFlare(g,W,H,a,now){
+  const [x,y]=M.star,d=W*.55*(1+.05*Math.sin(now/500));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a*.7;g.drawImage(GLOW[2],x*W-d/2,y*H-d/2,d,d);
+  g.translate(x*W,y*H);g.rotate(now/9000);g.strokeStyle='#ffd99a';g.lineWidth=W*.004;
+  for(let k=0;k<4;k++){g.rotate(Math.PI/4);g.globalAlpha=a*.35;g.beginPath();g.moveTo(-W*.2,0);g.lineTo(W*.2,0);g.stroke()}g.restore();
+}
+function lightDraw(p,now){
+  const r=clamp((p-.06)/.6),top=lerp(M.final.soil[1]+.06,M.star[1]-.08,r);
+  const t=top*100,mask=`linear-gradient(transparent ${t-7}%,#000 ${t+7}%)`;lit.style.webkitMaskImage=mask;lit.style.maskImage=mask;
+  const g=fit(glow),W=glow.width,H=glow.height;g.clearRect(0,0,W,H);bulbs(g,W,H,r*1.06,now);
+  if(r>.9)starFlare(g,W,H,(r-.9)*10,now);
+  const zoom=lerp(1.04,.82,span(p,.55,.9));
+  $('#light .stage').style.transform=`translateX(-50%) translate3d(${mx*-14}px,0,0) scale(${zoom})`;$('#light .stage').style.transformOrigin='50% 100%';
+  const n=span(p,.68,.82);$('#new').style.opacity=n;$('#new').style.transform=`translateY(${(1-n)*50}px) scale(${lerp(.9,1,n)})`;
+  $('#lhint').style.opacity=1-span(p,.1,.25);
+}
+
+/* decorate */
+const COLORS=['#d92d2d','#f2b640','#2f7de1','#e9eef2','#8e4fd0'];
+let state={name:'',color:0,balls:[]};
+try{Object.assign(state,JSON.parse(localStorage.getItem('yalynka')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('yalynka',JSON.stringify(state))}catch(e){}};
+function ui(){
+  $('#greet').textContent=state.name?`З Новим роком, ${state.name}!`:'';
+  $('#name').value=state.name;
+  $$('#colors button').forEach((b,i)=>b.setAttribute('aria-pressed',i===state.color));
+}
+COLORS.forEach((c,i)=>{const b=document.createElement('button');b.className='dot';b.style.background=c;b.setAttribute('aria-label','Колір кульки '+(i+1));
+  b.onclick=()=>{state.color=i;save();ui()};$('#colors').append(b)});
+$('#name').oninput=e=>{state.name=e.target.value.trim();save();$('#greet').textContent=state.name?`З Новим роком, ${state.name}!`:''};
+$('#undo').onclick=()=>{state.balls.pop();save()};$('#clear').onclick=()=>{state.balls=[];save()};
+$$('[data-rail]').forEach(b=>b.onclick=()=>$('#rail').scrollBy({left:b.dataset.rail*$('#rail figure').offsetWidth,behavior:'smooth'}));
+const balls=$('#balls');
+balls.addEventListener('click',e=>{const r=balls.getBoundingClientRect();state.balls.push({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,c:state.color,t:performance.now()});if(state.balls.length>60)state.balls.shift();save()});
+function decoDraw(now){
+  const g=fit(balls),W=balls.width,H=balls.height;g.clearRect(0,0,W,H);bulbs(g,W,H,2,now);starFlare(g,W,H,.8,now);
+  for(const b of state.balls){
+    const age=clamp((now-b.t)/900),swing=calm?0:Math.sin(now/300)*.5*Math.max(0,1-age)+Math.sin(now/1300+b.x*20)*.05;
+    const R=W*.033*(age<1?1+Math.sin(age*9)*.18*(1-age):1);
+    g.save();g.translate(b.x*W,b.y*H-R*1.6);g.rotate(swing);g.translate(0,R*1.6);
+    g.strokeStyle='#d8c58c';g.lineWidth=W*.0025;g.beginPath();g.moveTo(0,-R*1.9);g.lineTo(0,-R);g.stroke();
+    g.shadowColor='#000a';g.shadowBlur=R;g.shadowOffsetY=R*.35;
+    const gr=g.createRadialGradient(-R*.35,-R*.4,R*.05,0,0,R);gr.addColorStop(0,'#fff');gr.addColorStop(.18,COLORS[b.c]);gr.addColorStop(.75,COLORS[b.c]);gr.addColorStop(1,'#1a0a0a');
+    g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.shadowColor='transparent';
+    g.fillStyle='#c9a650';g.fillRect(-R*.28,-R*1.18,R*.56,R*.32);g.restore();
+  }
+}
+
+ui();
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>state);
+if(hot&&hot.ready)hot.ready(d=>{if(d&&d.balls){state=d;ui()}});
+
+function frame(now){
+  dt=Math.min(.1,Math.max(0,(now-last)/1000))||1/60;last=now;
+  const e=1-Math.exp(-dt*4);mx+=(tx-mx)*e;my+=(ty-my)*e;
+  sky(now);
+  if(seen(hero))heroDraw(prog(hero),now);
+  if(seen(growEl))growDraw(prog(growEl));
+  if(seen(look))lookDraw(prog(look));
+  if(seen(light))lightDraw(prog(light),now);
+  if(seen($('#deco')))decoDraw(now);
+}
+const probe=new Image();
+probe.onload=probe.onerror=()=>{
+  if(probe.width!==1||/[?&]jpg/.test(location.search)){EXT='jpg';document.documentElement.classList.add('nowebp')}
+  assets();for(let k=0;k<6;k++)loadNext();
+};
+probe.src='data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
+(function loop(now){frame(now||0);requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
