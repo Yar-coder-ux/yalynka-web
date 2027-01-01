@@ -183,7 +183,7 @@ const DPR=Math.min(devicePixelRatio||1,1.6);
 let EXT='webp';
 const ALPHA={leaf:1,seed2:1};
 function assets(){
-  const file=n=>`img/${n}.${EXT==='webp'?'webp':ALPHA[n]?'png':'jpg'}`;
+  const file=n=>`img/${n}.${EXT==='webp'?'webp':ALPHA[n]?'png':'jpg'}?v=5`;
   $$('[data-src]').forEach(e=>e.src=file(e.dataset.src));
   $$('[data-bg]').forEach(e=>e.style.backgroundImage=`url(${file(e.dataset.bg)})`);
 }
@@ -223,20 +223,25 @@ function heroDraw(p,now){
 }
 
 /* growth: one ready-made frame per step, drawn only when it changes */
-const N=236,frames=Array.from({length:N},()=>new Image()),ready=new Uint8Array(N),asked=new Uint8Array(N);
+const N=236,V='5',files=new Array(N),asked=new Uint8Array(N),pool=new Map();
 const coarse=[];for(const step of [16,8,4])for(let i=0;i<N;i+=step)coarse.push(i);coarse.push(N-1);
+const key=i=>i%16===0||i===N-1,url=i=>`img/g${String(i).padStart(3,'0')}.jpg?v=${V}`,web=/^http/.test(location.protocol)&&!!window.fetch;
 let want=0;
 function pick(){
   while(coarse.length){const i=coarse.shift();if(!asked[i])return i}
   for(let d=0;d<N;d++){if(want+d<N&&!asked[want+d])return want+d;if(want-d>=0&&!asked[want-d])return want-d}
   return -1}
-function loadNext(){const i=pick();if(i<0)return;asked[i]=1;const im=frames[i];
-  im.onload=()=>{ready[i]=1;loadNext()};im.onerror=loadNext;im.src=`img/g${String(i).padStart(3,'0')}.jpg`}
-const nearest=i=>{for(let d=0;d<N;d++){if(ready[i-d])return i-d;if(ready[i+d])return i+d}return -1};
-let ahead=-1;
-function decodeAhead(i,dir){
-  const end=i+6*dir;if(Math.abs(end-ahead)<3)return;ahead=end;
-  for(let n=1;n<9;n++){const j=i+n*dir;if(ready[j]&&frames[j].decode)frames[j].decode().catch(()=>{})}}
+/* files wait compressed; only frames near the scroll position are unpacked, so an old phone never runs out of memory */
+function loadNext(tries){const i=pick();if(i<0)return;asked[i]=1;
+  const got=u=>{files[i]=u;if(key(i))unpack(i);loadNext()};
+  if(!web)return got(url(i));
+  fetch(url(i)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>got(URL.createObjectURL(b))).catch(()=>got(url(i)))}
+function unpack(i){if(!files[i]||pool.has(i))return;const im=new Image(),o={im,ok:false};pool.set(i,o);
+  const done=()=>{o.ok=true};im.onerror=()=>pool.delete(i);
+  im.onload=()=>{if(im.decode)im.decode().then(done,done);else done()};im.src=files[i]}
+function around(i,dir){unpack(i);for(let n=1;n<9;n++){unpack(i+n*dir);if(n<4)unpack(i-n*dir)}
+  pool.forEach((o,j)=>{if(!key(j)&&Math.abs(j-i)>12){o.im.onload=o.im.onerror=null;o.im.src='';pool.delete(j)}})}
+function nearest(i){let best=-1,d=1e9;pool.forEach((o,j)=>{const e=Math.abs(j-i);if(o.ok&&e<d){d=e;best=j}});return best}
 const growEl=$('#grow'),plant=$('#plant'),steps=$$('.step'),heads=$$('.heads h2');
 let gp=0,shown=-1,phase=-1;
 function fade(g,x0,y0,x1,y1,x,y,w,h){const l=g.createLinearGradient(x0,y0,x1,y1);l.addColorStop(0,'#000');l.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=l;g.fillRect(x,y,w,h)}
@@ -244,11 +249,12 @@ function growDraw(p){
   const was=want;
   gp+=(p-gp)*(calm?1:1-Math.exp(-dt*9));
   want=Math.round(clamp((gp-.02)/.9)*(N-1));
+  around(want,want<was?-1:1);
   const before=plant.width,j=nearest(want),g=fit(plant,Math.min(2.4,900/Math.max(1,plant.clientWidth))),W=plant.width,H=plant.height;
   if(j>=0&&(j!==shown||before!==W)){
-    shown=j;g.drawImage(frames[j],0,0,W,H);g.globalCompositeOperation='destination-out';
+    shown=j;g.drawImage(pool.get(j).im,0,0,W,H);g.globalCompositeOperation='destination-out';
     const m=W*.09;fade(g,0,0,m,0,0,0,m,H);fade(g,W,0,W-m,0,W-m,0,m,H);fade(g,0,0,0,m,0,0,W,m);
-    g.globalCompositeOperation='source-over';decodeAhead(j,want<was?-1:1)}
+    g.globalCompositeOperation='source-over'}
   const s=gp<.278?0:gp<.533?1:gp<.797?2:3;
   if(s!==phase){phase=s;[steps,heads].forEach(l=>l.forEach((e,n)=>e.classList.toggle('on',n===s)))}
   $('.bar i').style.height=gp*100+'%';
